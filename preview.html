@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Poo Planet</title>
+
+  <style>
+
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: Comic Sans MS, cursive;
+      text-align: center;
+      background: linear-gradient(to bottom, #8bc34a, #cddc39);
+    }
+
+    h1 {
+      font-size: 5rem;
+      margin-top: 20px;
+      color: brown;
+      animation: wobble 0.5s infinite;
+      text-shadow: 4px 4px #fff;
+    }
+
+    .subtitle {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    #poo {
+      font-size: 12rem;
+      animation: dance 0.4s infinite alternate;
+      user-select: none;
+    }
+
+    button {
+      padding: 25px 50px;
+      font-size: 2rem;
+      border: none;
+      border-radius: 25px;
+      background: brown;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    button:hover {
+      transform: scale(1.15) rotate(-5deg);
+    }
+
+    #funnyText {
+      font-size: 2.5rem;
+      margin-top: 20px;
+      min-height: 100px;
+      padding: 10px;
+    }
+
+    .flying {
+      position: absolute;
+      font-size: 4rem;
+      animation: fly linear forwards;
+      user-select: none;
+    }
+
+    @keyframes dance {
+      from {
+        transform: rotate(-15deg) translateY(0px);
+      }
+      to {
+        transform: rotate(15deg) translateY(-20px);
+      }
+    }
+
+    @keyframes wobble {
+      0%,100% { transform: rotate(0deg); }
+      25% { transform: rotate(3deg); }
+      75% { transform: rotate(-3deg); }
+    }
+
+    @keyframes fly {
+      0% {
+        transform: translateY(-100px) rotate(0deg);
+      }
+      100% {
+        transform: translateY(120vh) rotate(1080deg);
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <h1>💩 POO PLANET 💩</h1>
+
+  <div class="subtitle">
+    The silliest poo website ever made
+  </div>
+
+  <div id="poo">💩</div>
+
+  <button onclick="goCrazy()">
+    PRESS FOR POO CHAOS
+  </button>
+
+  <div id="funnyText"></div>
+
+  <script>
+
+    const messages = [
+      "💩 MEGA POO ACTIVATED",
+      "🚽 Toilet dancing detected!",
+      "💨 FART BOOST ENABLED",
+      "🐸 Frog slipped on banana peel",
+      "🧻 Toilet paper emergency!",
+      "💩 POO STORM INCOMING",
+      "🚨 EXTREME GOOFYNESS",
+      "🦆 Duck stole the toilet"
+    ];
+
+    const emojis = [
+      "💩","💨","🚽","🧻","😂","🐸","🦆"
+    ];
+
+    function goCrazy() {
+
+      // Random message
+      const randomMessage =
+        messages[Math.floor(Math.random() * messages.length)];
+
+      document.getElementById("funnyText").innerHTML =
+        randomMessage;
+
+      // Change background color
+      document.body.style.background =
+        `hsl(${Math.random()*360},100%,75%)`;
+
+      // Flying emojis
+      for(let i = 0; i < 60; i++) {
+
+        const thing = document.createElement("div");
+
+        thing.classList.add("flying");
+
+        thing.innerHTML =
+          emojis[Math.floor(Math.random() * emojis.length)];
+
+        thing.style.left =
+          Math.random() * 100 + "vw";
+
+        thing.style.animationDuration =
+          (Math.random() * 3 + 2) + "s";
+
+        document.body.appendChild(thing);
+
+        setTimeout(() => {
+          thing.remove();
+        }, 5000);
+      }
+
+      // Silly popup
+      const popups = [
+        "💩 WARNING: TOO MUCH POO",
+        "🚽 Toilet has become self-aware",
+        "💨 FART POWER MAXIMUM",
+        "🧻 Toilet paper vanished!",
+        "😂 GOOFY MODE ACTIVATED"
+      ];
+
+      setTimeout(() => {
+        alert(popups[Math.floor(Math.random() * popups.length)]);
+      }, 500);
+
+    }
+
+    // Automatic floating chaos
+    setInterval(() => {
+
+      const emoji = document.createElement("div");
+
+      emoji.classList.add("flying");
+
+      emoji.innerHTML =
+        emojis[Math.floor(Math.random() * emojis.length)];
+
+      emoji.style.left =
+        Math.random() * 100 + "vw";
+
+      emoji.style.animationDuration = "4s";
+
+      document.body.appendChild(emoji);
+
+      setTimeout(() => {
+        emoji.remove();
+      }, 4000);
+
+    }, 400);
+
+  </script>
+
+</body>
+</html>
